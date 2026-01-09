@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ets ELOUNDOU DECOR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-header">
+        <h1>Ets ELOUNDOU DECOR et SERVICE TRAITEUR</h1>
+        <div class="business-info">
+            <p><i class="ph ph-phone"></i> TEL: 677400087</p>
+            <p><i class="ph ph-map-pin"></i> Location: Sa'a Ebang Minala</p>
+        </div>
+        <p class="subtitle">Select an event to view our work</p>
+    </div>
+
+    <main class="container">
+        <div class="event-grid">
+            {% for event in events %}
+            <a href="/event/{{ event.name }}" class="event-card">
+                <div class="card-image" style="background-image: url('{{ event.preview_url if event.preview_url else '/static/default-placeholder.jpg' }}');">
+                    <div class="image-overlay">
+                        <div class="badge-row">
+                            {% if event.has_photos %}<span class="badge photo-badge">📸</span>{% endif %}
+                            {% if event.has_videos %}<span class="badge video-badge">🎥</span>{% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    <h3>{{ event.name | capitalize }}</h3>
+                    <div class="card-footer">
+                        <span>View Gallery</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

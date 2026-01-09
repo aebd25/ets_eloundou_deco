@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name | capitalize }} - Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body class="gallery-page">
+    <header class="gallery-header">
+        <a href="/" class="btn-back"><i class="ph ph-caret-left"></i> All Events</a>
+        <h1>{{ name | capitalize }}</h1>
+    </header>
+
+    <main class="container">
+        {% if photos %}
+        <section class="media-section">
+            <div class="section-title">
+                <i class="ph ph-images"></i>
+                <h2>Photos</h2>
+            </div>
+            <div class="swiper photo-swiper">
+                <div class="swiper-wrapper">
+                    {% for url in photos %}
+                    <div class="swiper-slide">
+                        <img src="{{ url }}" alt="Event Photo" loading="lazy">
+                        <div class="swiper-lazy-preloader"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if videos %}
+        <section class="media-section">
+            <div class="section-title">
+                <i class="ph ph-film-strip"></i>
+                <h2>Videos</h2>
+            </div>
+            <div class="swiper video-swiper">
+                <div class="swiper-wrapper">
+                    {% for url in videos %}
+                    <div class="swiper-slide">
+                        <video controls preload="metadata">
+                            <source src="{{ url }}" type="video/mp4">
+                        </video>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Photo Swiper
+        new Swiper('.photo-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            grabCursor: true,
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            breakpoints: {
+                768: { slidesPerView: 1.5, centeredSlides: true }
+            }
+        });
+
+        // Initialize Video Swiper
+        new Swiper('.video-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: { el: '.swiper-pagination', clickable: true }
+        });
+    </script>
+</body>
+</html>
