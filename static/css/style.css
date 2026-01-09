@@ -168,3 +168,294 @@ body {
 .event-card:hover {
     transform: scale(1.03);
 }
+
+/* ELITE BRANDING VARIABLES */
+:root {
+    --gold: #D4AF37;
+    --gold-light: #F1D592;
+    --dark-bg: #0A0A0A;
+    --card-bg: #141414;
+    --text-main: #FFFFFF;
+    --text-muted: #A0A0A0;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--dark-bg);
+    margin: 0;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* GLOBAL LUXURY HEADER */
+.app-header {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to bottom, #000, var(--dark-bg));
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.app-header h1 {
+    font-family: 'serif';
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.business-info {
+    color: var(--text-muted);
+    gap: 40px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: var(--gold-light);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* EVENT GRID & CARDS */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 60px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding-top: 40px;
+}
+
+.event-card {
+    background: var(--card-bg);
+    border-radius: 0;
+    /* Sharp edges for elite look */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-image {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(30%);
+    transition: 0.5s;
+}
+
+.event-card:hover .card-image {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+    background: var(--card-bg);
+}
+
+.card-content h3 {
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    margin: 0 0 15px 0;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 15px;
+}
+
+/* GALLERY SPECIFIC */
+.elite-header {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.elite-back-btn {
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.elite-title {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.2rem;
+}
+
+/* UTILITIES */
+.gold-text {
+    color: var(--gold);
+}
+
+.badge {
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--gold);
+    color: black;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    z-index: 2000;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: rotate(15deg) scale(1.1);
+    background-color: var(--gold-light);
+}
+
+
+/* Update these in your style.css */
+
+.video-container {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    overflow: hidden;
+    line-height: 0;
+    /* Prevents tiny gap at bottom of video */
+}
+
+.video-container video {
+    width: 100%;
+    max-height: 70vh;
+    /* Adjust for elite look on large screens */
+    display: block;
+}
+
+/* Custom Gold Swiper Buttons */
+.elite-nav-btn {
+    color: var(--gold) !important;
+    transform: scale(0.7);
+    /* Subtle, elegant size */
+    transition: 0.3s;
+}
+
+.elite-nav-btn:hover {
+    color: var(--gold-light) !important;
+    transform: scale(0.9);
+}
+
+/* Pagination Dots Gold Theme */
+.swiper-pagination-bullet {
+    background: var(--text-muted) !important;
+    opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--gold) !important;
+    opacity: 1;
+}
+
+/* Image hover effect to signal it is clickable */
+.pswp-link {
+    display: block;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: border 0.3s ease;
+}
+
+.pswp-link:hover {
+    border-color: var(--gold);
+}
+
+.pswp-link img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.pswp-link:hover img {
+    transform: scale(1.05);
+    /* Gentle elite zoom on hover */
+}
+
+/* PhotoSwipe Overrides to match Gold theme */
+.pswp__bg {
+    background: #000 !important;
+    /* Pure black background for pop-up */
+}
+
+.pswp__button--close {
+    color: var(--gold) !important;
+}
+
+/* Styling for the clickable phone number */
+.callable-link {
+    color: inherit;
+    /* Keeps the muted text color from .business-info */
+    text-decoration: none;
+    /* Removes the underline */
+    transition: color 0.3s ease;
+}
+
+.callable-link:hover {
+    color: var(--gold);
+    /* Turns gold when hovered/touched */
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Ensure the icon and text are aligned */
+.business-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}

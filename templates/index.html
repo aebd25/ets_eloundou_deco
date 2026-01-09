@@ -3,65 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ets ELOUNDOU DECOR</title>
+    <title>Ets ELOUNDOU DECOR | Luxury Services</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
-<a href="https://wa.me/237655615409?text=Hello%20Ets%20ELOUNDOU%20DECOR,%20I%20would%20like%20to%20inquire%20about%20your%20services." 
-   class="whatsapp-float" target="_blank">
-    <i class="ph-fill ph-whatsapp-logo"></i>
-</a>
-
-<style>
-.whatsapp-float {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #25d366;
-    color: white;
-    border-radius: 50px;
-    width: 60px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
-    z-index: 1000;
-    text-decoration: none;
-    transition: 0.3s;
-}
-.whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; }
-</style>
 <body>
-    <div class="app-header">
-        <h1>Ets ELOUNDOU DECOR et SERVICE TRAITEUR</h1>
-        <div class="business-info">
-            <p><i class="ph ph-phone"></i> TEL: 677400087</p>
-            <p><i class="ph ph-map-pin"></i> Location: Sa'a Ebang Minala</p>
-        </div>
-        <p class="subtitle">Select an event to view our work</p>
-      
+    <a href="https://wa.me/237655615409" class="whatsapp-float" target="_blank">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <header class="app-header">
+    <h1>ELOUNDOU DECOR</h1>
+    <div class="business-info">
+        <span>
+            <i class="ph ph-phone"></i> 
+            <a href="tel:677400087" class="callable-link">677 400 087</a>
+        </span>
+        <span><i class="ph ph-map-pin"></i> SA'A EBANG MINALA</span>
     </div>
+    <p class="subtitle">Design d'Exception & Service Traiteur d'Élite</p>
+</header>
 
     <main class="container">
         <div class="event-grid">
             {% for event in events %}
             <a href="/event/{{ event.name }}" class="event-card">
-                <div class="card-image" style="background-image: url('{{ event.preview_url if event.preview_url else '/static/default-placeholder.jpg' }}');">
-                    <div class="image-overlay">
-                        <div class="badge-row">
-                            {% if event.has_photos %}<span class="badge photo-badge">📸</span>{% endif %}
-                            {% if event.has_videos %}<span class="badge video-badge">🎥</span>{% endif %}
-                        </div>
-                    </div>
+                <div class="card-image" style="background-image: url('{{ event.preview_url if event.preview_url else '/static/default.jpg' }}');">
                 </div>
-                
                 <div class="card-content">
                     <h3>{{ event.name | capitalize }}</h3>
                     <div class="card-footer">
-                        <span>View Gallery</span>
-                        <i class="ph ph-arrow-right"></i>
+                        <span class="gold-text">DÉCOUVRIR</span>
+                        <i class="ph ph-arrow-right gold-text"></i>
                     </div>
                 </div>
             </a>
